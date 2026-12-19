@@ -6,6 +6,8 @@ reg [2:0] opcode;
 wire [3:0] result;
 wire carry_out;
 
+integer i, j, k;
+
 alu_4bit uut (
     .A(A),
     .B(B),
@@ -18,21 +20,22 @@ initial begin
     $dumpfile("alu.vcd");
     $dumpvars(0, tb_alu);
 
-    A = 4'b0101;
-    B = 4'b0011;
-
     $monitor("Time=%0t A=%b B=%b Opcode=%b Result=%b Carry=%b",
              $time, A, B, opcode, result, carry_out);
 
-    opcode = 3'b000; #10;
-    opcode = 3'b001; #10;
-    opcode = 3'b010; #10;
-    opcode = 3'b011; #10;
-    opcode = 3'b100; #10;
-    opcode = 3'b101; #10;
-    opcode = 3'b110; #10;
-    opcode = 3'b111; #10;
+    for (k = 0; k < 8; k = k + 1) begin
+        opcode = k;
 
+        for (i = 0; i < 16; i = i + 1) begin
+            for (j = 0; j < 16; j = j + 1) begin
+                A = i;
+                B = j;
+                #10;
+            end
+        end
+    end
+
+    $display("All ALU test combinations completed.");
     $finish;
 end
 
